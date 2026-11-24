@@ -1,0 +1,5 @@
+#BlueJ class context
+comment0.target=Decoration
+comment1.params=width\ height\ color\ round
+comment1.target=Decoration(int,\ int,\ greenfoot.Color,\ boolean)
+numComments=2

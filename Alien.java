@@ -4,6 +4,7 @@ public class Alien extends Actor
 {
     private int speed = 3;
     private int score = 0;
+    private int talkTimer = 0;
 
     public Alien()
     {
@@ -61,7 +62,13 @@ public class Alien extends Actor
         // The keys open the locked door (they don't count as an item)
         if (isTouching(Keys.class))
         {
-            getWorld().removeObjects(getWorld().getObjects(Door.class));
+            java.util.List<Door> doors = getWorld().getObjects(Door.class);
+    for (Door d : doors)
+    {
+    d.open();
+    }
+Greenfoot.playSound("unlock.wav");
+getWorld().showText("Door Unlocked!", 400, 300);
             removeTouching(Keys.class);
             Greenfoot.playSound("collect.wav");
             getWorld().showText("Door unlocked!", 400, 40);
@@ -81,21 +88,35 @@ public class Alien extends Actor
             }
         }
     }
-
-    private void talkToCoworker()
+        private void talkToCoworker()
     {
+        if (talkTimer > 0)
+        {
+            talkTimer = talkTimer - 1;
+        }
+
         if (isTouching(Coworker.class))
         {
             if (score == 4)
             {
+                getWorld().showText("Delivery complete! Great work!", 400, 580);
+                Greenfoot.playSound("delivery.wav");
+                Greenfoot.delay(100);
                 Greenfoot.setWorld(new WinWorld());
             }
-            else
+            else if (talkTimer == 0)
             {
-                getWorld().showText("Bring coffee, badge, documents and photos!", 400, 40);
+                getWorld().showText("You're still missing some items! Go finish your task.", 400, 580);
+                Greenfoot.playSound("coworker.wav");
+                talkTimer = 120;
             }
         }
+        else
+        {
+            getWorld().showText("", 400, 580);
+        }
     }
+    
 
     // Makes the white background of the alien picture see-through.
     // You don't need to change this part.

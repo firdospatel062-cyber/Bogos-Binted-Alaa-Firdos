@@ -1,0 +1,15 @@
+#BlueJ class context
+comment0.target=MenuWorld
+comment1.params=
+comment1.target=MenuWorld()
+comment2.params=
+comment2.target=void\ act()
+comment3.params=
+comment3.target=void\ stopped()
+comment4.params=
+comment4.target=void\ started()
+comment5.params=
+comment5.target=void\ drawMenu()
+comment6.params=bg\ text\ size\ color\ x\ y\ backColor
+comment6.target=void\ writeText(greenfoot.GreenfootImage,\ java.lang.String,\ int,\ greenfoot.Color,\ int,\ int,\ greenfoot.Color)
+numComments=7

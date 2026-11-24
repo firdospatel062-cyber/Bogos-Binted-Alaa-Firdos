@@ -1,0 +1,13 @@
+#BlueJ class context
+comment0.target=SplashWorld
+comment1.params=
+comment1.target=SplashWorld()
+comment2.params=
+comment2.target=void\ act()
+comment3.params=
+comment3.target=greenfoot.GreenfootImage\ loadLogo()
+comment4.params=
+comment4.target=void\ drawSplash()
+comment5.params=bg\ text\ size\ color\ y
+comment5.target=void\ centerText(greenfoot.GreenfootImage,\ java.lang.String,\ int,\ greenfoot.Color,\ int)
+numComments=6

@@ -2,4 +2,6 @@
 comment0.target=Door
 comment1.params=
 comment1.target=Door()
-numComments=2
+comment2.params=
+comment2.target=void\ open()
+numComments=3

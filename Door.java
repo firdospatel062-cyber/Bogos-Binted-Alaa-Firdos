@@ -13,4 +13,12 @@ public class Door extends Wall
         img.setColor(Color.BLACK);
         img.drawRect(30, 4, 10, 12);
     }
+        public void open()
+    {
+        World w = getWorld();
+        int x = getX();
+        int y = getY();
+        w.addObject(new OpenDoor(), x, y);
+        w.removeObject(this);
+    }
 }
