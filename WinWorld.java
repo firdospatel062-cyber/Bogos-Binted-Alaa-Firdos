@@ -2,14 +2,11 @@ import greenfoot.*;
 
 public class WinWorld extends World
 {
-    private GreenfootSound music = new GreenfootSound("music.wav");
 
     public WinWorld()
     {
         super(800, 600, 1);
 
-        music.setVolume(40);
-        music.playLoop();
 
         Color navy = new Color(35, 48, 70);
         GreenfootImage bg = getBackground();
@@ -77,13 +74,11 @@ public class WinWorld extends World
     // Greenfoot calls this when you click Run (or Run again after Pause)
     public void started()
     {
-        music.playLoop();
     }
 
     // Greenfoot calls this when you click Pause
     public void stopped()
     {
-        music.pause();
     }
     /**
      * Prepare the world for the start of the program.

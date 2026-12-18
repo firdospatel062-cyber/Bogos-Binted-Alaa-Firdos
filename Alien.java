@@ -122,7 +122,7 @@ public class Alien extends Actor
 
             if (item != null)
             {
-                if (inventory.size() < 2)
+                if (inventory.size() < 3)
                 {
                     // Pick up the item
                     inventory.add(item);
@@ -221,6 +221,8 @@ public class Alien extends Actor
                 getWorld().showText("Photos Delivered! Great work!", 400, 560);
                 Greenfoot.playSound("delivery.wav");
                 Greenfoot.delay(100);
+                Level1 lvl = (Level1) getWorld();
+                lvl.stopMusic();
                 Greenfoot.setWorld(new WinWorld());
                 //text and button to go to next level
             }
