@@ -1,23 +1,35 @@
 import greenfoot.*;
+import java.util.ArrayList;
 
 public class Alien extends Actor
 {
     private int speed = 3;
     private int score = 0;
     private int talkTimer = 0;
-
+    private ArrayList<Collectible> inventory = new ArrayList<Collectible>();
+    
     public Alien()
     {
         GreenfootImage img = getImage();
-        img.scale(32, 48);
-        removeWhite(img);
+        img.scale(30, 50);
         setImage(img);
     }
 
     public void act()
     {
+        // this loops is to make the message
+        if (talkTimer > 0)
+        {
+            talkTimer--;
+            
+            if (talkTimer == 0)
+            {
+                getWorld().showText("", 400, 560);
+            }
+        }
         moveAround();
         collect();
+        showInventory();
         talkToCoworker();
     }
 
@@ -30,6 +42,17 @@ public class Alien extends Actor
             {
                 setLocation(getX(), getY() + speed);
             }
+            else if (isTouching(Gate.class))
+            {
+                Gate gate = (Gate) getOneIntersectingObject(Gate.class);
+                
+                if(!gate.canPass(this))
+                {
+                    setLocation(getX(), getY() + speed);
+                    getWorld().showText("LOCKED: " + gate.getMessage(), 400, 560);
+                    talkTimer = 180;
+                }
+            }
         }
         if (Greenfoot.isKeyDown("down") || Greenfoot.isKeyDown("s"))
         {
@@ -37,6 +60,17 @@ public class Alien extends Actor
             if (isTouching(Wall.class))
             {
                 setLocation(getX(), getY() - speed);
+            }
+            else if (isTouching(Gate.class))
+            {
+                Gate gate = (Gate) getOneIntersectingObject(Gate.class);
+                
+                if(!gate.canPass(this))
+                {
+                    setLocation(getX(), getY() - speed);
+                    getWorld().showText("LOCKED: " + gate.getMessage(), 400, 560);
+                    talkTimer = 180;
+                }
             }
         }
         if (Greenfoot.isKeyDown("left") || Greenfoot.isKeyDown("a"))
@@ -46,6 +80,17 @@ public class Alien extends Actor
             {
                 setLocation(getX() + speed, getY());
             }
+            else if (isTouching(Gate.class))
+            {
+                Gate gate = (Gate) getOneIntersectingObject(Gate.class);
+                
+                if(!gate.canPass(this))
+                {
+                    setLocation(getX() + speed, getY());
+                    getWorld().showText("LOCKED: " + gate.getMessage(), 400, 560);
+                    talkTimer = 180;
+                }
+            }
         }
         if (Greenfoot.isKeyDown("right") || Greenfoot.isKeyDown("d"))
         {
@@ -54,84 +99,174 @@ public class Alien extends Actor
             {
                 setLocation(getX() - speed, getY());
             }
+            else if (isTouching(Gate.class))
+            {
+                Gate gate = (Gate) getOneIntersectingObject(Gate.class);
+                
+                if(!gate.canPass(this))
+                {
+                    setLocation(getX() - speed, getY());
+                    getWorld().showText("LOCKED: " + gate.getMessage(), 400, 560);
+                    talkTimer = 180;
+                }
+            }
         }
     }
 
     private void collect()
     {
-        // The keys open the locked door (they don't count as an item)
-        if (isTouching(Keys.class))
-        {
-            java.util.List<Door> doors = getWorld().getObjects(Door.class);
-    for (Door d : doors)
-    {
-    d.open();
-    }
-Greenfoot.playSound("unlock.wav");
-getWorld().showText("Door Unlocked!", 400, 300);
-            removeTouching(Keys.class);
-            Greenfoot.playSound("collect.wav");
-            getWorld().showText("Door unlocked!", 400, 40);
-        }
-
-        // Coffee, badge, document, and photo each count as 1 item
+        // Coffee, badge, printercard, photos and key each count as 1 item
         if (isTouching(Collectible.class))
         {
-            removeTouching(Collectible.class);
-            Greenfoot.playSound("collect.wav");
-            score++;
-            getWorld().showText("Items: " + score + " / 4", 80, 40);
+            Collectible item = (Collectible) getOneIntersectingObject(Collectible.class);
 
-            if (score == 4)
+            if (item != null)
             {
-                getWorld().showText("Take everything to your coworker!", 400, 40);
+                if (inventory.size() < 2)
+                {
+                    // Pick up the item
+                    inventory.add(item);
+                    getWorld().removeObject(item);
+
+                    Greenfoot.playSound("collect.wav");
+                }
+                else
+                {
+                    // Drop the oldest item
+                    Collectible oldItem = inventory.remove(0);
+
+                    getWorld().addObject(oldItem,
+                    oldItem.getOriginalX(),
+                    oldItem.getOriginalY());
+
+                    // Pick up the new item
+                    inventory.add(item);
+                    getWorld().removeObject(item);
+
+                    Greenfoot.playSound("collect.wav");
+                }
             }
         }
     }
-        private void talkToCoworker()
+    
+    
+    // all collectible "has..." methods for the conditional gates
+    public boolean hasBadge()
     {
-        if (talkTimer > 0)
+        for (Collectible item : inventory)
         {
-            talkTimer = talkTimer - 1;
+            if (item instanceof Badge)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    public boolean hasCoffee()
+    {
+        for (Collectible item : inventory)
+        {
+            if (item instanceof Coffee)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    public boolean hasOfficeKey()
+    {
+        for (Collectible item : inventory)
+        {
+            if (item instanceof OfficeKey)
+            {
+                return true;
+            }
+        }
+        return false;
+    }   
+    
+    public boolean hasPrintAccessCard()
+    {
+        for (Collectible item : inventory)
+        {
+            if (item instanceof PrintAccessCard)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    public boolean hasPrintedPhotos()
+    {   
+        for (Collectible item : inventory)
+        {
+            if (item instanceof PrintedPhotos)
+            {
+                return true;
+            }
         }
 
+        return false;
+    }
+    
+        private void talkToCoworker()
+        {
         if (isTouching(Coworker.class))
         {
-            if (score == 4)
+            if (hasPrintedPhotos() && hasOfficeKey())
             {
-                getWorld().showText("Delivery complete! Great work!", 400, 580);
+                getWorld().showText("Photos Delivered! Great work!", 400, 560);
                 Greenfoot.playSound("delivery.wav");
                 Greenfoot.delay(100);
                 Greenfoot.setWorld(new WinWorld());
+                //text and button to go to next level
             }
             else if (talkTimer == 0)
             {
-                getWorld().showText("You're still missing some items! Go finish your task.", 400, 580);
+                getWorld().showText("Did you get your photos printed?", 400, 560);
                 Greenfoot.playSound("coworker.wav");
                 talkTimer = 120;
             }
         }
-        else
-        {
-            getWorld().showText("", 400, 580);
-        }
     }
     
-
-    // Makes the white background of the alien picture see-through.
-    // You don't need to change this part.
-    private void removeWhite(GreenfootImage img)
+    private void showInventory()
     {
-        for (int x = 0; x < img.getWidth(); x++)
+        String text = "INVENTORY : ";
+        
+        if (hasBadge())
         {
-            for (int y = 0; y < img.getHeight(); y++)
-            {
-                Color c = img.getColorAt(x, y);
-                if (c.getRed() > 220 && c.getGreen() > 220 && c.getBlue() > 220)
-                {
-                    img.setColorAt(x, y, new Color(255, 255, 255, 0));
-                }
-            }
+            text += "Badge ";
         }
+        
+        if (hasCoffee())
+        {
+            text += "Coffee ";
+        }
+        
+        if (hasOfficeKey())
+        {
+            text += "OfficeKey ";
+        }
+    
+        if (hasPrintAccessCard())
+        {
+            text += "PrintAccessCard ";
+        }
+
+        if (hasPrintedPhotos())
+        {
+            text += "PrintedPhotos ";
+        }
+
+        if (inventory.size() == 0)
+        {
+            text = "Inventory: Empty";
+        }
+
+        getWorld().showText(text, 400, 20);
     }
 }
