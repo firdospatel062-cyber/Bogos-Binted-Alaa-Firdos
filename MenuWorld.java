@@ -9,13 +9,11 @@ public class MenuWorld extends World
     public MenuWorld()
     {
         super(800, 600, 1);
-        addObject(new RulesButton(), 550, 410);
         music.setVolume(40);
         drawMenu();
 
-        startButton = new Button("START");
-        addObject(startButton, 550, 320);
-        prepare();
+        startButton = new Button("Start Game");
+        addObject(startButton, 400, 520);
     }
 
     public void act()
@@ -32,7 +30,7 @@ public class MenuWorld extends World
         {
             Greenfoot.playSound("button.wav");
             music.stop();
-            Greenfoot.setWorld(new Level1());
+            Greenfoot.setWorld(new OfficeWorld());
         }
     }
 
@@ -64,20 +62,28 @@ public class MenuWorld extends World
         bg.fillRect(0, 588, 800, 12);
 
         // Title
-        writeText(bg, "BOGOS BINTED?", 64, Color.WHITE, 350, 190, navy);
+        writeText(bg, "BOGOS BINTED?", 64, Color.WHITE, 190, 40, navy);
 
         // White card for the alien picture
-        //bg.setColor(Color.WHITE);
-        //bg.fillRect(60, 150, 250, 310);
+        bg.setColor(Color.WHITE);
+        bg.fillRect(60, 150, 250, 310);
         bg.setColor(new Color(0, 180, 170));
-        bg.drawRect(40, 180, 289, 289);
-        bg.drawRect(41, 181, 287, 287);
+        bg.drawRect(60, 150, 249, 309);
+        bg.drawRect(61, 151, 247, 307);
 
         // Alien picture
-        GreenfootImage alien = new GreenfootImage("logo.png");
+        GreenfootImage alien = new GreenfootImage("alien.png");
         int newWidth = alien.getWidth() * 280 / alien.getHeight();
         alien.scale(newWidth, 280);
-        bg.drawImage(alien, 60 + (250 - newWidth) / 2, 185);
+        bg.drawImage(alien, 60 + (250 - newWidth) / 2, 165);
+
+        // Description of the goal
+        writeText(bg, "Your mission", 32, Color.YELLOW, 350, 160, navy);
+        writeText(bg, "Collect the coffee, badge, documents", 22, Color.WHITE, 350, 215, navy);
+        writeText(bg, "and printed photographs.", 22, Color.WHITE, 350, 245, navy);
+        writeText(bg, "Find the keys to open the printer room.", 22, Color.WHITE, 350, 290, navy);
+        writeText(bg, "Then deliver everything to your coworker!", 22, Color.WHITE, 350, 335, navy);
+        writeText(bg, "Move with WASD or the arrow keys.", 22, new Color(0, 200, 190), 350, 395, navy);
     }
 
     // Draws one line of text on the background
@@ -85,12 +91,5 @@ public class MenuWorld extends World
     {
         GreenfootImage words = new GreenfootImage(text, size, color, backColor);
         bg.drawImage(words, x, y);
-    }
-    /**
-     * Prepare the world for the start of the program.
-     * That is: create the initial objects and add them to the world.
-     */
-    private void prepare()
-    {
     }
 }

@@ -1,9 +1,3 @@
 #BlueJ class context
 comment0.target=Collectible
-comment1.params=world
-comment1.target=void\ addedToWorld(greenfoot.World)
-comment2.params=
-comment2.target=int\ getOriginalX()
-comment3.params=
-comment3.target=int\ getOriginalY()
-numComments=4
+numComments=1
