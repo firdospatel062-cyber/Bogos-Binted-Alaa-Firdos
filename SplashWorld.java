@@ -78,7 +78,7 @@ public class SplashWorld extends World
         bg.setColor(new Color(200, 200, 200));
         bg.fillRect(150, 355, 500, 2);
 
-        centerText(bg, "Team members: Firdos Patel and Alaa El Mfadli", 24, gray, 380);
+        centerText(bg, "Team members: Firdos Patel and Alaa El Mfladi", 24, gray, 380);
         centerText(bg, "Bogos Binted", 64, navy, 445);
     }
 
