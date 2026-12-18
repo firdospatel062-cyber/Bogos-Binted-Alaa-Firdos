@@ -46,7 +46,7 @@ public class Alien extends Actor
             {
                 Gate gate = (Gate) getOneIntersectingObject(Gate.class);
                 
-                if(!gate.canPass(this))
+                if(!gate.canPass(this) && gate.getY() < 300 && getY() > gate.getY())
                 {
                     setLocation(getX(), getY() + speed);
                     getWorld().showText("LOCKED: " + gate.getMessage(), 400, 560);
@@ -65,7 +65,7 @@ public class Alien extends Actor
             {
                 Gate gate = (Gate) getOneIntersectingObject(Gate.class);
                 
-                if(!gate.canPass(this))
+                if(!gate.canPass(this) && gate.getY() > 300 && getY() < gate.getY())
                 {
                     setLocation(getX(), getY() - speed);
                     getWorld().showText("LOCKED: " + gate.getMessage(), 400, 560);
@@ -122,7 +122,7 @@ public class Alien extends Actor
 
             if (item != null)
             {
-                if (inventory.size() < 3)
+                if (inventory.size() < 2)
                 {
                     // Pick up the item
                     inventory.add(item);

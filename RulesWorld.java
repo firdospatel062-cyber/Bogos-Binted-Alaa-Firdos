@@ -21,8 +21,8 @@ public class RulesWorld extends World
         showText("Use the arrow keys or WASD to move.", 400, 220);
 
         showText("INVENTORY", 400, 280);
-        showText("You can only carry 3 items at a time.", 400, 315);
-        showText("Collecting a fourth item drops your oldest item at its original location.", 400, 350);
+        showText("You can only carry 2 items at a time.", 400, 315);
+        showText("Collecting a third item drops your oldest item at its original location.", 400, 350);
 
         showText("GATES", 400, 410);
         showText("Unlock different rooms by collecting different items.", 400, 445);
